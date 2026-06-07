@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironclad Contracting — GTA Renovations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #111111;
+    --white: #F8F6F2;
+    --yellow: #F5C842;
+    --gray: #888;
+    --mid: #2A2A2A;
+    --border: #333;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  nav {
+    background: var(--black);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--yellow);
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--yellow); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(248,246,242,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    background: var(--yellow) !important;
+    color: var(--black) !important;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600 !important;
+  }
+
+  .hero {
+    background: var(--black);
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--yellow);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--yellow);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.92;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .hero-title .accent { color: var(--yellow); display: block; }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(248,246,242,0.55);
+    max-width: 40ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #e6b82a; }
+
+  .btn-secondary {
+    border: 1px solid rgba(248,246,242,0.2);
+    color: rgba(248,246,242,0.7);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-right {
+    background: var(--mid);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'GTA';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-box {
+    background: var(--mid);
+    padding: 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(248,246,242,0.45);
+    letter-spacing: 0.05em;
+  }
+
+  .services {
+    padding: 6rem 4rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 2px;
+    background: var(--yellow);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #ccc;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 0;
+    background: var(--yellow);
+    transition: height 0.3s;
+  }
+
+  .service-card:hover { background: var(--black); color: var(--white); }
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover .service-num { color: rgba(245,200,66,0.15); }
+  .service-card:hover .service-desc { color: rgba(248,246,242,0.55); }
+
+  .service-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(0,0,0,0.06);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.2s;
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #555;
+    transition: color 0.2s;
+  }
+
+  .why-us {
+    background: var(--black);
+    padding: 6rem 4rem;
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-list { display: flex; flex-direction: column; gap: 0; }
+
+  .why-item {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .why-item:first-child { border-top: 1px solid var(--border); }
+
+  .why-icon {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--yellow);
+    min-width: 2.5rem;
+  }
+
+  .why-text h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-text p { font-size: 0.85rem; color: rgba(248,246,242,0.5); line-height: 1.7; }
+
+  .contact-strip {
+    background: var(--yellow);
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .contact-strip h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .contact-strip p { font-size: 0.9rem; color: rgba(0,0,0,0.6); margin-top: 0.5rem; }
+
+  .contact-info { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .contact-piece { }
+  .contact-piece .label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 0.3rem; }
+  .contact-piece .value { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--black); }
+
+  .footer {
+    background: #0A0A0A;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--yellow); }
+  .footer-copy { font-size: 0.7rem; color: rgba(248,246,242,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 1.5rem; }
+    .hero-left::after { display: none; }
+    .hero-right { display: none; }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-us { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .contact-strip { padding: 3rem 1.5rem; flex-direction: column; }
+    .footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ironclad<span> Contracting</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Licensed & Insured · GTA</div>
+    <h1 class="hero-title">
+      Built
+      <span class="accent">Right.</span>
+      Built to Last.
+    </h1>
+    <p class="hero-sub">Full-service renovation and contracting for homeowners across the GTA. Kitchens, basements, additions, and everything in between.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years in business</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">340</div>
+        <div class="stat-label">Projects completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Licensed & insured</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Google rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="section-eyebrow">What we do</p>
+  <h2 class="section-title">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-name">Kitchen Renovations</h3>
+      <p class="service-desc">Full gut-and-rebuild or cosmetic updates. Custom cabinetry, countertops, tile, and all trades coordinated.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-name">Basement Finishing</h3>
+      <p class="service-desc">Turn unused square footage into livable space. Permit-ready drawings, insulation, framing, and finishes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3 class="service-name">Bathroom Remodels</h3>
+      <p class="service-desc">Waterproofing, tiling, fixtures, and vanities. We handle every trade so you don't have to coordinate anyone.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3 class="service-name">Home Additions</h3>
+      <p class="service-desc">Second-storey builds, rear additions, and garage conversions. From design through occupancy permits.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3 class="service-name">Decks & Exterior</h3>
+      <p class="service-desc">Composite and pressure-treated decks, siding, soffit, and fascia. Built to Ontario building code.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3 class="service-name">Full Gut Renovations</h3>
+      <p class="service-desc">Whole-home transformations. One project manager, one contract, zero coordination headaches.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-us" id="why">
+  <div>
+    <p class="section-eyebrow" style="color: var(--yellow);">Why choose us</p>
+    <h2 class="section-title">No surprises.<br>No shortcuts.</h2>
+    <p style="font-size: 0.85rem; color: rgba(248,246,242,0.5); line-height: 1.8; margin-top: 1.5rem;">We've been in the GTA since 2012. Our reputation is everything — which is why we never cut corners and always put the work on paper first.</p>
+  </div>
+  <div class="why-list">
+    <div class="why-item">
+      <div class="why-icon">01</div>
+      <div class="why-text">
+        <h3>Fixed-Price Contracts</h3>
+        <p>Your quote is your price. No surprise invoices, no scope creep billing. We absorb overruns, not you.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">02</div>
+      <div class="why-text">
+        <h3>Permit-Ready Always</h3>
+        <p>Every project that needs a permit gets one. We handle the city paperwork and inspections.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">03</div>
+      <div class="why-text">
+        <h3>Weekly Progress Updates</h3>
+        <p>Photos and written summaries every Friday. You always know exactly where your project stands.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">04</div>
+      <div class="why-text">
+        <h3>2-Year Workmanship Warranty</h3>
+        <p>We stand behind what we build. Any defect in our work is fixed at no cost, no argument.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-strip" id="contact">
+  <div>
+    <h2>Ready to start your project?</h2>
+    <p>Free, no-obligation estimates. We respond within 24 hours.</p>
+  </div>
+  <div class="contact-info">
+    <div class="contact-piece">
+      <div class="label">Call or text</div>
+      <div class="value">(905) 555-0141</div>
+    </div>
+    <div class="contact-piece">
+      <div class="label">Email</div>
+      <div class="value">quotes@ironclad.ca</div>
+    </div>
+    <div class="contact-piece">
+      <div class="label">Service area</div>
+      <div class="value">Toronto · Mississauga · Brampton</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer-logo">Ironclad<span> Contracting</span></span>
+  <span class="footer-copy">© 2024 Ironclad Contracting · Licensed & Insured · GTA · Built by Qais</span>
+</footer>
+
+</body>
+</html>
